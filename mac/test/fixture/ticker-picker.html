@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Ticker Picker Fixture</title>
+</head>
+<body>
+  <!-- 结构和官网 ticker 控件一致（2026-11-06）：SELECTORS 直接作用在这个页面上。 -->
+  <button class="tick-btn" type="button" aria-expanded="false">AMD▾</button>
+  <div id="menu"></div>
+  <script>
+    const ALL = ['AMD', 'NVDA', 'TSLA', 'MU'];
+    const trigger = document.querySelector('.tick-btn');
+    const menu = document.getElementById('menu');
+    // ?remember 模拟官网：所有页面共用“上次选择的 ticker”，页面打开时显示它。
+    const remember = location.search === '?remember';
+    if (remember && localStorage.getItem('last')) trigger.textContent = `${localStorage.getItem('last')}▾`;
+
+    function close() {
+      menu.replaceChildren();
+      trigger.setAttribute('aria-expanded', 'false');
+    }
+
+    function open() {
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.placeholder = '搜索代码…';
+      const list = document.createElement('div');
+      input.addEventListener('input', () => {
+        list.replaceChildren(...ALL.filter((s) => s.startsWith(input.value)).map((s) => {
+          const item = document.createElement('div');
+          item.className = 'tick-item';
+          const star = document.createElement('span');
+          star.textContent = '☆';
+          const symbol = document.createElement('span');
+          symbol.className = 'tick-sym-list';
+          symbol.textContent = s;
+          item.append(star, symbol);
+          item.addEventListener('click', () => {
+            setTimeout(() => {
+              trigger.textContent = `${s}▾`;
+              if (remember) localStorage.setItem('last', s);
+              close();
+            }, 200);
+          });
+          return item;
+        }));
+      });
+      menu.replaceChildren(input, list);
+      trigger.setAttribute('aria-expanded', 'true');
+    }
+
+    trigger.addEventListener('click', () => {
+      if (trigger.getAttribute('aria-expanded') === 'true') close();
+      else open();
+    });
+  </script>
+</body>
+</html>

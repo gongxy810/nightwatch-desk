@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Fixture</title>
+  <style>body{margin:0;background:#111;color:#ddd;font:14px sans-serif;padding:12px}</style>
+</head>
+<body>
+  <p>Nightwatch Desk local fixture</p>
+  <p id="size"></p>
+  <script>
+    const size = document.getElementById('size');
+    const draw = () => { size.textContent = `${innerWidth} x ${innerHeight}`; };
+    addEventListener('resize', draw);
+    draw();
+  </script>
+</body>
+</html>

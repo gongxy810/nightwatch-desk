@@ -1,0 +1,19 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0e11; color: #e8ebee; font: 13px -apple-system, "PingFang SC", sans-serif; }
+#toolbar { height: 40px; display: flex; align-items: center; gap: 14px; padding: 0 14px; background: #14181d; border-bottom: 1px solid #262c33; -webkit-app-region: drag; user-select: none; }
+#toolbar button { -webkit-app-region: no-drag; }
+#controls { display: flex; align-items: center; gap: 10px; }
+button { background: #0d1115; color: #e8ebee; border: 1px solid #262c33; border-radius: 6px; padding: 4px 10px; font: inherit; cursor: pointer; }
+button:hover:not(:disabled) { background: #222931; }
+button:disabled { color: #59626b; cursor: default; }
+button[aria-pressed="true"] { background: #2a2517; border-color: #3d3620; color: #e5b95b; font-weight: 600; }
+.handle { position: absolute; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 0 8px; background: #1a1f25; color: #8a939c; font-size: 11px; border-right: 2px solid #000; user-select: none; overflow: hidden; }
+.handle button { padding: 0 6px; font-size: 11px; line-height: 16px; }
+.handle .warn { color: #ff9b7a; }
+.handle .group { display: flex; align-items: center; gap: 6px; white-space: nowrap; min-width: 0; flex: 1; overflow: hidden; }
+.handle .name { flex: none; }
+.handle .warn { overflow: hidden; text-overflow: ellipsis; }
+.handle .ticker { flex: 0 1 120px; min-width: 56px; height: 22px; padding: 0 8px; background: #0b0e11; color: #e8ebee; border: 1px solid #3a424b; border-radius: 5px; font: 600 13px -apple-system, sans-serif; text-transform: uppercase; outline: none; }
+.handle .ticker:focus { border-color: #e5b95b; }
+.handle .ticker::placeholder { color: #59626b; font-weight: 400; text-transform: none; }
+.handle .expand { flex: none; }

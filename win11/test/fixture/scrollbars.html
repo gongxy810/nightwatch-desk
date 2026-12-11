@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Scrollbars Fixture</title>
+  <style>
+    /* 自定义宽度的滚动条：在 macOS 的悬浮滚动条设置下也占实际宽度，隐藏前后能量出差别。 */
+    #box { width: 200px; height: 100px; overflow: auto; }
+    #box::-webkit-scrollbar { width: 10px; height: 10px; }
+    #box::-webkit-scrollbar-thumb { background: #888; }
+    #content { width: 1000px; height: 1000px; }
+  </style>
+</head>
+<body>
+  <div id="box"><div id="content"></div></div>
+</body>
+</html>
